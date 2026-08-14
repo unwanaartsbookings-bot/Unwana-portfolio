@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unwana Michael — Creative Designer & Digital Craftsperson</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1B1524;
+    --plum:#2A1F35;
+    --paper:#F7F1E8;
+    --paper-dim:#EDE4D4;
+    --ochre:#C98A3E;
+    --berry:#A8395D;
+    --sage:#6E7B5C;
+    --muted:#9C93A8;
+    --line: rgba(247,241,232,0.14);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--ink);
+    color:var(--paper);
+    font-family:'Inter', sans-serif;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  .mono{font-family:'JetBrains Mono', monospace;}
+  .serif{font-family:'Fraunces', serif;}
+  a{color:inherit;}
+  .wrap{max-width:900px; margin:0 auto; padding:0 24px;}
+
+  /* NAV */
+  nav{position:sticky; top:0; z-index:50; background:rgba(27,21,36,0.9); backdrop-filter: blur(10px); border-bottom:1px solid var(--line);}
+  nav .wrap{display:flex; align-items:center; justify-content:space-between; height:64px;}
+  .brand{font-family:'Fraunces'; font-weight:600; font-size:19px; letter-spacing:0.01em;}
+  .navlinks{display:flex; gap:26px; font-size:14px; color:var(--muted);}
+  .navlinks a:hover{color:var(--paper);}
+  .btn{
+    font-family:'JetBrains Mono'; font-size:13px; padding:9px 18px; border-radius:3px;
+    background:var(--ochre); color:var(--ink); border:none; cursor:pointer; display:inline-block;
+    transition:transform .15s ease, box-shadow .15s ease; font-weight:500;
+  }
+  .btn:hover{transform:translateY(-1px); box-shadow:0 6px 18px rgba(201,138,62,0.3);}
+  .btn.ghost{background:transparent; border:1px solid var(--line); color:var(--paper);}
+
+  /* HERO */
+  header.hero{padding:100px 0 70px; border-bottom:1px solid var(--line);}
+  .eyebrow{font-family:'JetBrains Mono'; font-size:13px; color:var(--ochre); margin-bottom:22px; letter-spacing:0.02em;}
+  h1.title{font-family:'Fraunces'; font-weight:500; font-size:clamp(36px,6.5vw,58px); line-height:1.08; max-width:760px;}
+  h1.title em{font-style:italic; color:var(--berry); font-weight:500;}
+  .sub{margin-top:22px; font-size:18px; color:var(--muted); max-width:560px;}
+  .hero-cta{margin-top:34px; display:flex; gap:12px; flex-wrap:wrap;}
+
+  /* PALETTE STRIP — signature element */
+  .palette-strip{margin-top:60px;}
+  .palette-label{font-family:'JetBrains Mono'; font-size:12px; color:var(--muted); margin-bottom:14px;}
+  .swatches{display:grid; grid-template-columns:repeat(6,1fr); gap:10px;}
+  @media(max-width:720px){.swatches{grid-template-columns:repeat(3,1fr);}}
+  .swatch{
+    border-radius:6px; padding:16px 12px 12px; min-height:96px;
+    display:flex; flex-direction:column; justify-content:space-between;
+    border:1px solid var(--line);
+  }
+  .swatch .dot{width:14px; height:14px; border-radius:50%;}
+  .swatch .name{font-family:'JetBrains Mono'; font-size:11px; margin-top:10px; opacity:0.85;}
+  .sw-1{background:linear-gradient(160deg, rgba(201,138,62,0.18), transparent);}
+  .sw-1 .dot{background:var(--ochre);}
+  .sw-2{background:linear-gradient(160deg, rgba(168,57,93,0.18), transparent);}
+  .sw-2 .dot{background:var(--berry);}
+  .sw-3{background:linear-gradient(160deg, rgba(110,123,92,0.18), transparent);}
+  .sw-3 .dot{background:var(--sage);}
+  .sw-4{background:linear-gradient(160deg, rgba(156,147,168,0.18), transparent);}
+  .sw-4 .dot{background:var(--muted);}
+  .sw-5{background:linear-gradient(160deg, rgba(201,138,62,0.10), transparent);}
+  .sw-5 .dot{background:var(--paper);}
+  .sw-6{background:linear-gradient(160deg, rgba(168,57,93,0.10), transparent);}
+  .sw-6 .dot{background:var(--ochre); opacity:0.7;}
+
+  /* SECTIONS */
+  section{padding:74px 0; border-bottom:1px solid var(--line);}
+  .section-label{font-family:'JetBrains Mono'; font-size:13px; color:var(--berry); margin-bottom:14px;}
+  h2.section-title{font-family:'Fraunces'; font-weight:500; font-size:clamp(24px,4vw,32px); margin-bottom:38px; max-width:540px;}
+
+  /* PROJECT CARDS */
+  .project-card{
+    border:1px solid var(--line); border-radius:10px; padding:28px; margin-bottom:16px;
+    background:var(--plum);
+  }
+  .project-card h3{font-family:'Fraunces'; font-weight:500; font-size:20px; margin-bottom:8px;}
+  .project-card p{color:var(--muted); font-size:15px; margin-bottom:14px;}
+  .project-links{display:flex; gap:10px; flex-wrap:wrap;}
+  .tag-link{
+    font-family:'JetBrains Mono'; font-size:12.5px; color:var(--ochre);
+    border:1px solid rgba(201,138,62,0.35); padding:6px 12px; border-radius:20px;
+    text-decoration:none;
+  }
+  .tag-link:hover{background:rgba(201,138,62,0.1);}
+
+  /* PRACTICE GRID */
+  .practice-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:16px;}
+  @media(max-width:640px){.practice-grid{grid-template-columns:1fr;}}
+  .practice-card{border:1px solid var(--line); border-radius:10px; padding:22px; background:var(--plum);}
+  .practice-card .idx{font-family:'JetBrains Mono'; font-size:12px; color:var(--muted); margin-bottom:10px; display:block;}
+  .practice-card h3{font-family:'Fraunces'; font-size:18px; margin-bottom:6px; font-weight:500;}
+  .practice-card p{font-size:14px; color:var(--muted);}
+
+  /* SKILLS LIST */
+  .skills-cols{display:grid; grid-template-columns:1fr 1fr; gap:30px;}
+  @media(max-width:640px){.skills-cols{grid-template-columns:1fr;}}
+  .skills-cols h4{font-family:'JetBrains Mono'; font-size:13px; color:var(--ochre); margin-bottom:10px;}
+  .skills-cols p{font-size:15px; color:var(--paper); opacity:0.85; line-height:1.7;}
+
+  /* CONTACT */
+  .contact-box{
+    border:1px solid var(--line); border-radius:12px; padding:44px;
+    background:linear-gradient(180deg, var(--plum) 0%, var(--ink) 100%);
+  }
+  .contact-box h2{font-family:'Fraunces'; font-weight:500; font-size:clamp(22px,4vw,30px); margin-bottom:12px;}
+  .contact-box p{color:var(--muted); margin-bottom:26px; max-width:460px;}
+  .contact-links{display:flex; gap:12px; flex-wrap:wrap;}
+
+  footer{padding:32px 0; text-align:center; font-family:'JetBrains Mono'; font-size:12px; color:var(--muted);}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="brand">Unwana Michael</div>
+    <div class="navlinks">
+      <a href="#work">Work</a>
+      <a href="#practice">Practice</a>
+      <a href="#skills">Skills</a>
+    </div>
+    <a href="#contact" class="btn">Get in touch</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">COMPUTER SCIENCE UNDERGRADUATE · CREATIVE PRACTITIONER</div>
+    <h1 class="title">I design with <em>paint, fabric, and icing</em> — and now with code.</h1>
+    <p class="sub">A creative designer across painting, costume, events, and cakes, building a second practice in web and bot development. Same eye for detail, new set of tools.</p>
+    <div class="hero-cta">
+      <a href="#work" class="btn">See my work</a>
+      <a href="#contact" class="btn ghost">Get in touch</a>
+    </div>
+
+    <div class="palette-strip">
+      <div class="palette-label">// palette — where the skills live</div>
+      <div class="swatches">
+        <div class="swatch sw-1"><span class="dot"></span><span class="name">PAINTING</span></div>
+        <div class="swatch sw-2"><span class="dot"></span><span class="name">COSTUME</span></div>
+        <div class="swatch sw-3"><span class="dot"></span><span class="name">EVENTS</span></div>
+        <div class="swatch sw-4"><span class="dot"></span><span class="name">CAKE DESIGN</span></div>
+        <div class="swatch sw-5"><span class="dot"></span><span class="name">WEB DEV</span></div>
+        <div class="swatch sw-6"><span class="dot"></span><span class="name">BOT DEV</span></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="work">
+  <div class="wrap">
+    <div class="section-label">// featured work</div>
+    <h2 class="section-title">Two builds, start to finish — from idea to something live.</h2>
+
+    <div class="project-card">
+      <h3>Telegram Appointment Booking Bot</h3>
+      <p>A live bot that automates appointment booking for small businesses — real-time availability, double-booking prevention, and instant owner notifications. Built with Node.js and Telegraf, deployed on Railway for 24/7 uptime.</p>
+      <div class="project-links">
+        <a class="tag-link" href="https://github.com/unwanaartsbookings-bot/telegram-booking-bot" target="_blank">GitHub repo →</a>
+        <a class="tag-link" href="https://t.me/unwanaartsbooking_bot" target="_blank">Try the live bot →</a>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <h3>Freelancer Portfolio Landing Page</h3>
+      <p>A responsive landing page designed and coded from scratch — structured around service offerings, sample work, and a client-facing contact section.</p>
+      <div class="project-links">
+        <span class="tag-link" style="opacity:0.6; cursor:default;">HTML · CSS · JS</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="practice">
+  <div class="wrap">
+    <div class="section-label">// creative practice</div>
+    <h2 class="section-title">Where the eye for detail started.</h2>
+    <div class="practice-grid">
+      <div class="practice-card">
+        <span class="idx">PAINTING</span>
+        <h3>Artistic Painter / Designer</h3>
+        <p>Original artwork and design commissions across styles and mediums.</p>
+      </div>
+      <div class="practice-card">
+        <span class="idx">COSTUME</span>
+        <h3>Costume Designer</h3>
+        <p>Concept-to-execution costume design for events and productions.</p>
+      </div>
+      <div class="practice-card">
+        <span class="idx">EVENTS</span>
+        <h3>Event Designer</h3>
+        <p>Visual planning and styling that shapes the feel of a room.</p>
+      </div>
+      <div class="practice-card">
+        <span class="idx">CAKE DESIGN</span>
+        <h3>Cake Designer</h3>
+        <p>Custom cake design and decoration, built to order.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="section-label">// how I work</div>
+    <h2 class="section-title">Creative instinct, technical follow-through.</h2>
+    <div class="skills-cols">
+      <div>
+        <h4>CREATIVE & DESIGN</h4>
+        <p>Painting, costume design, event styling, cake design, visual identity concepts, colour & composition.</p>
+      </div>
+      <div>
+        <h4>DIGITAL & TECHNICAL</h4>
+        <p>Web development (HTML/CSS/JS), Telegram bot development (Node.js, Telegraf), Git/GitHub, cloud deployment (Railway), UI/UX layout & design systems.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" style="border-bottom:none;">
+  <div class="wrap">
+    <div class="contact-box">
+      <h2>Have a project in mind?</h2>
+      <p>Whether it's a piece of art, an event to style, a cake to design, or a bot or site to build — tell me what you need.</p>
+      <div class="contact-links">
+        <a href="mailto:unwanamichael802@gmail.com" class="btn">Email me</a>
+        <a href="https://wa.me/2349136136259" class="btn ghost" target="_blank">WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 Unwana Michael · Designed and coded by hand</footer>
+
+</body>
+</html>
